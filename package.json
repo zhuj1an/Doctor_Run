@@ -1,8 +1,12 @@
 {
+  "name": "doctor-run",
+  "version": "0.15.0",
+  "private": true,
   "scripts": {
-    "test": "node test.mjs",
     "build": "node build.mjs",
-    "phone": "node phone.cjs"
+    "test": "node tests/test.mjs && node tests/slope-test.mjs && node tests/feel-test.mjs",
+    "phone": "node phone.cjs",
+    "endurance": "node tests/endurance-test.mjs"
   },
   "dependencies": {
     "three": "0.170.0"
@@ -11,7 +15,5 @@
     "esbuild": "0.24.2",
     "playwright-core": "1.50.1"
   },
-  "name": "doctor-run",
-  "version": "0.9.0",
-  "private": true
+  "type": "commonjs"
 }

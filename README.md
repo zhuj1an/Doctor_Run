@@ -1,44 +1,55 @@
 # 博士快跑 · Doctor Run
 
-多索雷斯的假期开始了，水陈也追上来了。带着博士沿浮桥冲刺，越过断口，捡起合成玉，看看你能跑多远。
+多索雷斯涨潮了，水陈还在追。带博士跳上浮台，躲开定点水炮，看看能带着多少合成玉跑出海港。
 
 <p align="center">
-  <img src="menu.jpg" width="29%" alt="开始界面">
-  <img src="leap.jpg" width="29%" alt="跳过水面">
-  <img src="caught.jpg" width="29%" alt="被水陈追上">
+  <img src="docs/menu.jpg" alt="博士快跑主菜单" width="29%">
+  <img src="docs/lock.jpg" alt="水陈定点炮击" width="29%">
+  <img src="docs/tide-fork.jpg" alt="涨潮时的双路线" width="29%">
 </p>
 
-## 试玩 v0.9
+[查看 v0.15 更新说明与历史版本](CHANGELOG.md)
 
-下载 [DoctorRun-v0.9.html](DoctorRun-v0.9.html) 到电脑，用 Chrome 或 Edge 打开，点「开始跑酷」启动音频。模型、音乐和语音已内嵌。
+## 试玩 v0.15
 
-手机试玩时，先将仓库下载解压到安装了 Node.js 的 Windows 电脑。手机和电脑连接同一 Wi-Fi，双击 `Start-Phone.cmd`，用手机浏览器打开弹出的地址。关闭命令窗口即可停止分享，最长开放 30 分钟。手机试玩也有更方便的做法，下载html文件然后浏览器打开
+在仓库首页选择 **Code → Download ZIP**，解压后用 Chrome 或 Edge 打开根目录下的 `index.html`。点击「开始跑酷」启动游戏和音乐。模型、场景和声音已嵌入这个文件，电脑试玩无需安装开发工具。
+
+想用手机玩，可在安装了 Node.js 的 Windows 电脑上双击 `Start-Phone.cmd`。手机和电脑连接同一 Wi-Fi，扫码或在手机浏览器输入显示的地址。关闭命令窗口即可停止分享，服务也会在 30 分钟后自动关闭。
 
 | 动作 | 手机 | 键盘 |
 | --- | --- | --- |
 | 换道 | 左右滑 | ← → |
 | 跳跃 | 上滑 | ↑ 或空格 |
 | 仰卧滑行 | 下滑 | ↓ |
-| 暂停 | 点暂停按钮 | P |
+| 暂停或继续 | 点暂停或继续按钮 | P |
 
 ## 同图挑战
 
-点左上角地图码，和朋友输入相同的六位数字。试试 **320118**，右侧约 109 米处有直壁高台，约 153 米处有横跨三条跑道的水坑。结算时可以同图重跑或换图。地图码只保证同版本路线一致。
+点左上角地图码，和朋友输入相同的六位数字。也可以在试玩网址末尾加 `#seed=320118`。同一版本使用同一码会生成相同路线，最高距离保存在本机浏览器。
+
+试试 **320118**。约 189 米时留在中道躲开红格，约 332 米从中道登上木坡。到 359 米附近，直跳可以走蓝白浮台，上滑后立即右滑则能跳上更短的金色浮台。金色浮台上的合成玉按双倍计分，追逐期间的连拾次数仍按实际拾取数量计算。
 
 ## 本地开发
 
-使用 Node.js 22 或 24，在仓库根目录执行以下命令。
+建议使用 Node.js 22 或 24。在仓库根目录运行以下命令。
 
 ```sh
-npm install
+npm ci
 npm test
 npm run build
 ```
 
-构建会更新单文件试玩版并输出 `dist/index.html`。安装 Chrome 后可运行 `node map-test.mjs` 和 `node audio-test.mjs` 检查地图切换和声音。
+构建会更新根目录的 `index.html`。修改游戏时请编辑 `src/` 下的源文件。发布静态试玩页时只需取出 `index.html` 和 `THREE-LICENSE.txt`。
 
-- `main.ts` 负责 Three.js 场景、动画和操作。
-- `routes.mjs` 生成九种路段，`race.mjs` 处理速度、碰撞与拾取。
-- `track.ts` 和 `pier.ts` 绘制浮桥、障碍和高台。
+| 目录 | 内容 |
+| --- | --- |
+| [src](src/) | Three.js 场景、角色动作、随机地图、碰撞与输入 |
+| [assets](assets/) | 博士模型、图片、背景音乐和语音 |
+| [tests](tests/) | 玩法、长距离、音频和手机触控模拟测试 |
+| [docs](docs/) | 游戏截图 |
 
-本项目是《明日方舟》非官方同人小游戏，仅供个人学习和朋友试玩。角色、图像、音乐和语音等素材权利归各自权利人所有。Three.js 许可见 [THREE-LICENSE.txt](THREE-LICENSE.txt)。
+`npm run endurance` 模拟十张地图各 100 公里。安装 Chrome 后可运行 `node tests/phone-test.mjs` 和 `node tests/gold-test.mjs` 复测触控与分岔路线。
+
+## 素材说明
+
+本项目为《明日方舟》非官方同人小游戏，用于个人学习和朋友试玩。角色、图像、音乐和语音等素材权利归各自权利人所有。试玩页包含内嵌素材，公开分享前请确认相应授权。Three.js 许可见 [THREE-LICENSE.txt](THREE-LICENSE.txt)。

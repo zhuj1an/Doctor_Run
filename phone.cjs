@@ -1,13 +1,22 @@
 const http=require('node:http'),os=require('node:os'),path=require('node:path'),fs=require('node:fs')
 const {randomBytes}=require('node:crypto')
 const check=process.argv.includes('--check')
-const data=fs.readFileSync(path.join(__dirname,'DoctorRun-v0.9.html'))
+const data=fs.readFileSync(path.join(__dirname,'index.html'))
 const addr=Object.entries(os.networkInterfaces()).filter(([name])=>/wlan|wi-fi|无线|wireless/i.test(name))
   .flatMap(([,entries])=>entries).find(e=>e.family==='IPv4'&&!e.internal&&/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(e.address))
 if(!addr){console.error('请先连接 Wi-Fi，再重新打开。');process.exit(1)}
 const host=check?'127.0.0.1':addr.address
 const code='/'+randomBytes(12).toString('hex')
-const url='http://'+host+':8765'+code
+const server=http.createServer((req,res)=>{
+ res.setHeader('Cache-Control','no-store')
+ res.setHeader('Referrer-Policy','no-referrer')
+ if(req.url!==code||!['GET','HEAD'].includes(req.method)){res.writeHead(404);return res.end()}
+ res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':data.length})
+ res.end(data)
+})
+server.on('error',e=>{console.error('无法开启，请检查是否已经运行。',e.message);process.exitCode=1})
+server.listen(0,host,async()=>{
+const url='http://'+host+':'+server.address().port+code
 const qrPath=path.join(path.dirname(process.execPath),'node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode')
 let svg=''
 try{
@@ -18,18 +27,10 @@ try{
  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z'
  svg='<svg width="320" viewBox="-4 -4 '+(n+8)+' '+(n+8)+'" shape-rendering="crispEdges"><rect x="-4" y="-4" width="100%" height="100%" fill="white"/><path d="'+d+'"/></svg>'
 }catch(e){console.warn('二维码不可用，请在手机上输入下方地址。')}
-const server=http.createServer((req,res)=>{
- res.setHeader('Cache-Control','no-store')
- res.setHeader('Referrer-Policy','no-referrer')
- if(req.url!==code||!['GET','HEAD'].includes(req.method)){res.writeHead(404);return res.end()}
- res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':data.length})
- res.end(data)
-})
-server.on('error',e=>{console.error('无法开启，请检查是否已经运行。',e.message);process.exitCode=1})
-server.listen(8765,host,async()=>{
+
  if(check){
    try{
-     const r=await fetch(url),other=await fetch('http://'+host+':8765/')
+     const r=await fetch(url),other=await fetch(new URL('/',url))
      if(!svg||!(Buffer.from(await r.arrayBuffer())).equals(data)||other.status!==404)throw Error('test failed')
      console.log('QR generated, correct HTML served, root denied')
    }finally{server.close()}
