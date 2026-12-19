@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>博士快跑 · 多索雷斯</title>
+<style>
+*{box-sizing:border-box;user-select:none}body{margin:0;background:#09273b url('@scenes/bay@') center/cover;font:700 16px Arial,"Microsoft YaHei",sans-serif;color:white;touch-action:none;overflow:hidden}
+main{height:100dvh;max-width:61vh;margin:auto;position:relative;overflow:hidden;background:#78dafa;box-shadow:0 0 0 100vw #031f35bb,0 0 60px #031526}
+#sky{position:absolute;inset:0;background:linear-gradient(transparent 31%,#acebfa 48%),url('@scenes/beach@') 40% top/auto 66% no-repeat}
+canvas{position:absolute;inset:0;width:100%;height:100%}button{border:none;color:white;background:#092943ed;font:inherit;cursor:pointer;border-radius:8px;padding:10px 14px}
+[hidden]{display:none!important}header,footer,#title,#note,#face,#alert{position:absolute;text-align:center;left:0;width:100%}
+header{top:max(16px,env(safe-area-inset-top));display:flex;padding:0 5%;gap:8px;align-items:center}#score{margin-right:auto;background:#092943ed;border-left:5px solid #64f8e8;padding:9px 14px;font:italic 900 19px Arial}#sound{margin-left:auto;font-size:13px}
+#title{top:13%;filter:drop-shadow(0 4px 4px #002b5244);pointer-events:none}
+small{font:bold 1.45vh Arial;letter-spacing:.3em;background:#07334f;padding:5px 12px;display:inline-block;transform:skew(-9deg);color:#80fdee}
+h1{font:1000 min(8.7vh,15vw) "Microsoft Yahei",sans-serif;margin:0;letter-spacing:-.055em;transform:skew(-11deg);-webkit-text-stroke:1px white;text-shadow:0 5px #073754,3px 7px #073754}
+#sub{margin:1.6vh auto;font-size:1.9vh;letter-spacing:.14em;background:#063457dc;width:fit-content;padding:5px 14px;transform:skew(-9deg)}
+footer{bottom:max(4%,env(safe-area-inset-bottom));text-shadow:0 1px 4px #002039}#start{background:#ffb320;color:#102b43;box-shadow:0 5px #b95121;width:69%;padding:1.6vh;font-size:2.65vh;font-weight:1000;transform:skew(-9deg)}#help{font-size:1.6vh;margin:2.3vh 0 0}
+#alert,#note{top:12%;pointer-events:none}#note{top:22%}b{display:inline-block;padding:7px 14px;font-size:1.9vh;background:#092944e8;border-radius:5px}#alert b{background:#d73b36}
+#gems{background:#ffdb74;color:#0a3945;border-radius:20px;padding:7px 12px}
+#start{border-radius:32px;background:#ff6446;color:white;box-shadow:0 5px #9d3125,0 0 0 3px white;transform:none}
+#help{background:#003a4ad9;border-radius:16px;padding:6px 14px;display:table;margin:2vh auto 0}
+small,#sub{background:#074455;transform:none;border-radius:20px;color:#fff6d9}
+h1{text-shadow:0 5px #02787b,3px 8px #073754}
+
+main{isolation:isolate}
+main:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#062b4f44,transparent 15%,transparent 77%,#0b34524a)}
+header,footer,#title,#note,#alert{z-index:2}
+header{align-items:stretch;gap:6px}
+#sound,#pause,#score,#gems{background:#042a43df;border:1px solid #ffffff6b;border-radius:12px;color:white;display:flex;align-items:center;justify-content:center;min-height:39px;padding:6px clamp(6px,2.8vw,12px)}
+#score{border-left:4px solid #4afadf;letter-spacing:.04em}
+#pause{min-width:38px}
+#gems{background:#ffdf86;color:#14364c}
+#title{top:11.5%;filter:drop-shadow(0 4px 5px #002b5240);transform:rotate(-3deg)}
+small{font:bold 1.35vh Arial;letter-spacing:.24em;color:#193b52;background:#ffda70;border-radius:3px;padding:5px 12px}
+h1{font-size:min(8.8vh,16.6vw);letter-spacing:.015em;line-height:1.23;margin-top:.4vh;paint-order:stroke fill;-webkit-text-stroke:5px #053954;text-shadow:0 .55vh #008e9c,0 .9vh #053954,0 1.12vh #053954;transform:skew(-10deg)}
+#sub{background:#053954;border-radius:0;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);padding:6px 26px;font-size:min(1.8vh,4vw);letter-spacing:.12em;color:#fff}
+#start{font-size:clamp(17px,2.5vh,24px);width:67%;background:linear-gradient(#ff8852,#fb4d35);box-shadow:0 5px #a93727,0 0 0 3px #fff,0 10px 20px #14304f52;letter-spacing:.08em;text-shadow:0 2px #ae341c66}
+#start:active{transform:translateY(3px)}
+#help{font-size:min(1.58vh,3.65vw);background:#032f46df;letter-spacing:.04em}
+#note b,#alert b{font-size:min(1.75vh,3.9vw);border-radius:20px;box-shadow:0 3px 6px #092c4322}
+#note{top:18%}
+#note b{background:#08344adb;border:1px solid #88eae1}
+main[data-mode="menu"] #sky:before{content:"";position:absolute;background:radial-gradient(ellipse at 20% 20%,#fff2b890,transparent 35%);inset:0}
+@media(max-height:560px){#title{top:15%}#start{padding:6px}#help{margin-top:10px}header{top:5px}}
+
+main[data-mode=end] header{display:none}
+main[data-mode=end] #title{top:7%;animation:caught .54s ease-out both}
+main[data-mode=end] small{background:#ffcf5a}
+main[data-mode=end] h1{color:#fff9e6;text-shadow:0 .55vh #fa5639,0 .9vh #052d49}
+main[data-mode=end] #sub{background:#ffcf5a;color:#072d41;font-variant-numeric:tabular-nums}
+main[data-mode=end] footer{bottom:7%;animation:reveal .38s .42s both}
+main[data-mode=end] #help{background:transparent;color:#a9eeef;letter-spacing:.16em}
+@keyframes caught{0%,40%{opacity:0;transform:rotate(9deg) scale(1.6)}80%{opacity:1;transform:rotate(-5deg) scale(.94)}}
+@keyframes reveal{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+#score{position:relative;white-space:nowrap;font-variant-numeric:tabular-nums}
+#score::after{content:attr(data-speed);position:absolute;left:-3px;top:calc(100% + 4px);font:700 12px/20px Arial;letter-spacing:0;min-width:68px;color:#b9fff3;background:linear-gradient(90deg,#56f9ce,#ffe07d) left bottom/var(--pace,0%) 2px no-repeat,#062940e8;padding:0 2px 2px;border-radius:5px}
+#note[data-danger=yes] b{background:#a92e16;border-color:#ffdb61;color:#fffbd8}
+#gems{background:#481825ed;color:white;gap:5px;padding:4px 9px;font-variant-numeric:tabular-nums}
+#gems img{width:25px;height:25px}
+@media(max-width:375px){header{padding:0 2%;gap:4px}#gems,#score,#sound{padding:4px 5px;font-size:13px}#gems img{width:20px;height:20px}}
+
+#map,#sector{position:absolute;z-index:3;left:5%;top:max(16px,env(safe-area-inset-top));font:700 13px Arial;color:#ffe9a0;background:#063249e8;border:1px solid #fff6;border-radius:12px;padding:10px 12px;letter-spacing:.04em}
+#sector{pointer-events:none;top:calc(max(16px,env(safe-area-inset-top)) + 68px);font-size:12px;padding:4px 9px;background:#063249bd;color:white}
+main[data-mode=end] #map{top:1.4%;left:50%;transform:translateX(-50%);padding:5px 12px}
+main[data-mode=end] #title{top:8%}
+main[data-mode=end] #start{width:44%;font-size:2.25vh}
+#shuffle{margin-left:4%;width:34%;border:2px solid #a5ece6;border-radius:28px;font-size:2.1vh;padding:1.5vh 0}
+dialog{color:#fff;background:#073754;border:2px solid #63decf;border-radius:22px;width:min(88vw,360px);padding:24px;box-shadow:0 16px 50px #041e39a6}
+dialog::backdrop{background:#001d31af}
+dialog h2{margin:0 0 12px}dialog p{font:14px/1.65 "Microsoft Yahei";color:#ceefff}
+#code{width:100%;font:700 30px monospace;letter-spacing:.18em;padding:10px;text-align:center;border:0;border-radius:10px;color:#034668;user-select:text}
+#error{min-height:24px;color:#ffba85;font-size:13px}
+#choose button{font-size:14px;padding:10px;width:31%}
+#apply{background:#ff6547}
+@media(max-height:670px){#map{font-size:11px;padding:6px}main[data-mode=end] #map{left:4%;transform:none}#sector{display:none}}
+</style><main><div id="sky"></div><canvas></canvas>
+<button id="map" hidden></button><div id="sector" hidden></div>
+<dialog id="settings"><form id="choose"><h2>同图挑战</h2><p>把地图码发给朋友。使用同一版本，输入相同的六位数字，路线就会一致。换图将结束本局。</p>
+<input id="code" aria-label="六位地图码" inputmode="numeric" maxlength="6" autocomplete="off"><div id="error"></div>
+<button type="button" id="cancel">返回</button> <button type="button" id="roll">随机</button> <button id="apply">选定</button></form></dialog><header><div id="score" hidden></div><div id="gems" hidden><img alt="合成玉"><span id="gemTotal">0</span></div><button id="sound">♫ 试听音乐</button><button id="pause" hidden>Ⅱ</button></header>
+<div id="alert" hidden><b></b></div><div id="note" hidden><b></b></div>
+<section id="title"><small>DOSSOLES　 ⚓　 PIER 02</small><h1>博士快跑</h1><div id="sub">多索雷斯 · 潮汐浮港</div></section>
+<footer><button id="start" disabled>载入博士模型…</button><button id="shuffle" hidden>换图开跑</button><div id="help">左右换道　↑ 起跳　↓ 仰卧滑行</div></footer>
+<audio loop src="@BGM@" preload="none"></audio></main><script>/*ENTRY*/</script></html>

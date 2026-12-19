@@ -1,0 +1,17 @@
+{
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "node build.mjs",
+    "phone": "node phone.cjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "playwright-core": "1.50.1"
+  },
+  "name": "doctor-run",
+  "version": "0.9.0",
+  "private": true
+}
